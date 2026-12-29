@@ -71,7 +71,6 @@ h2.gt.vis::after{transform:scaleX(1)}
 .js .rv:not(.vis){opacity:0}
 .rv.vis{animation:rv .8s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes rv{from{opacity:0;translate:0 34px;scale:.92}}
-.draw{}
 
 /* ---------- Glass cards ---------- */
 .card{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
@@ -384,6 +383,7 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 5px rgba(255,111,165,.22),
 @keyframes caret{50%{opacity:0}}
 .sign{font-family:Pacifico,cursive;font-size:1.8rem;color:var(--rose);margin:6px 0 0;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s ease-out}
 .sign.show{clip-path:inset(0 0 0 0)}
+#skip{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));display:flex;margin:14px auto 0}
 
 /* ---------- Floating UI ---------- */
 .fab{position:fixed;z-index:45;bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -598,7 +598,7 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 5px rgba(255,111,165,.22),
 <div id="toasts" aria-live="polite"></div>
 
 <script>
-/* ===== SETTINGS: edit your text, password and wishes here ===== */
+/* ===== SETTINGS: edit your text, password, wishes and letter here ===== */
 /* =========================================================
    EDIT YOUR SURPRISE HERE
    Change any text below. Keep the quotes " " and commas.
@@ -617,7 +617,7 @@ window.CONFIG = {
 
   wishes: [
     "May your laugh stay loud 🌸",
-    "May your dreams say yes for everything you planned✨",
+    "May your dreams say yes for everything you planned ✨",
     "May there always be cake 🍰",
     "May this year be gentle and bright 💖",
     "May this year you complete a successful trip 💖",
@@ -626,26 +626,25 @@ window.CONFIG = {
 
   /* [title, text] */
   memories: [
-    ["The day you arrived in my life", "I will always remember cutee chhutki ."],
-    ["Our silliest fight", "The day when I show real you "],
-    ["A day I felt proud", "When you are in zone while working for any new prblm."],
-    ["Today", "Another year of you but for me still same chhutki."],
-
+    ["The day you arrived in my life", "I will always remember cutee chhutki."],
+    ["Our silliest fight", "The day when I showed the real you."],
+    ["A day I felt proud", "When you are in the zone while working on any new problem."],
+    ["Today", "Another year of you, but for me still the same chhutki."]
   ],
 
   reasons: [
-    "You make Office lively",
-    "You know my  best and worst jokes",
-    "You never give up when you decided ",
-    "You share food and time, sometimes with emotions ",
-    "Your heart is kind as pure as mountain",
-    "You are now becomes team Chhutki"
+    "You make the office lively",
+    "You know my best and worst jokes",
+    "You never give up once you decide",
+    "You share food and time, sometimes with emotions",
+    "Your heart is as kind and pure as the mountains",
+    "You are now Team Chhutki"
   ],
 
   /* [question, [answers], index of the right answer (0 = first)] */
   quiz: [
-    ["Who is the favourite today?", ["Chhutki", "Nishant", "The neighbour"], 0],
-    ["What do you deserve today?", ["Chores", "A treat", "Homework"], 1],
+    ["Who is the favourite today?", ["Debolina", "Nishant", "Sayan"], 0],
+    ["What do you deserve today?", ["Music", "A treat", "Winter trekking"], 0],
     ["Who is always on your side?", ["Your brother", "Your alarm", "Your charger"], 0]
   ],
 
@@ -655,7 +654,7 @@ window.CONFIG = {
 
   secret: "You are the best gift for me 💗",
 
-  letter: "Happy birthday, Chhutki.\n\nYou can annoy me like nobody else, and I would not change a thing. I am always on your side.\n\nWith all my love,",
+  letter: "Happy birthday, Chhutki! 🎂\n\nAnother year older, and still the same little chhutki to me. That rule is permanent, sorry, no appeals allowed. 😌\n\nYou can annoy me like nobody else, and I would not change a thing. Okay… maybe the volume of your laugh in the office. Actually no, not even that. The office would be far too quiet without you.\n\nThank you for laughing at my best jokes, and for pretending to laugh at my worst ones. (I know. I have always known. 😏)\n\nThank you for sharing your food, your time and sometimes your emotions, and for the dramatic face every time I take the biggest piece. Some things in life are worth it. 🍕\n\nI have watched you go into “the zone” on a new problem, headphones on, world off, and come out winning. I don't say it enough, but I am really proud of you.\n\nThis year I wish you a trip that finally goes exactly as planned, a winter trek with zero complaints (okay, a few complaints), dreams that keep saying yes, and someone who truly deserves you… who will first need my approval, of course. The interview will be tough. 😎\n\nWherever life takes you, remember: you have a brother who is always on your side. Even when you are wrong. Especially when you are wrong. 😄\n\nStay crazy, stay kind, and stay my chhutki forever. 💖\n\nWith all my love (and zero refunds on the teasing),",
 
   /* Optional settings */
   candles: 5,      // number of candles on the cake
@@ -704,7 +703,6 @@ function popSound() {
   o.frequency.setValueAtTime(rand(200, 260), t); o.frequency.exponentialRampToValueAtTime(60, t + .12);
   og.gain.setValueAtTime(.3, t); og.gain.exponentialRampToValueAtTime(.001, t + .14);
   o.connect(og).connect(a.destination); o.start(t); o.stop(t + .16);
-  // little magic sparkle after the pop
   [1568, 2093, 2637].forEach((fr, i) => {
     const s = a.createOscillator(), sg = a.createGain(), st = t + .05 + i * .05; s.type = "sine"; s.frequency.value = fr * rand(.98, 1.02);
     sg.gain.setValueAtTime(0, st); sg.gain.linearRampToValueAtTime(.045, st + .01); sg.gain.exponentialRampToValueAtTime(.001, st + .3);
@@ -737,7 +735,6 @@ function resize() {
 }
 addEventListener("resize", resize); resize();
 
-/* balloon colours: [main, light, dark] */
 const PALETTE = [["#ff5c93", "#ffc6dc", "#b8124f"], ["#a46bff", "#e3d1ff", "#5f2fc0"], ["#ff9a5c", "#ffd9c2", "#cc5a1f"],
   ["#ffcc33", "#fff2b8", "#c99000"], ["#3cc9b5", "#c6f6ee", "#17857a"], ["#ff7eb3", "#ffe3ef", "#cf3f7c"], ["#6f9dff", "#d8e5ff", "#2f56c9"]];
 const LOVE = ["#ff2e63", "#ff3d7f", "#ff5c93", "#e0367a", "#ff7eb3", "#ff9ac2"];
@@ -781,7 +778,6 @@ function drawBalloon(b) {
   cx.restore();
 }
 
-/* shapes */
 function heartPath(s) {
   cx.beginPath(); cx.moveTo(0, -s * .15);
   cx.bezierCurveTo(-s * .05, -s * .48, -s * .52, -s * .46, -s * .52, -s * .1);
@@ -805,7 +801,6 @@ const backOut = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow
 const addPart = p => { if (!cx) return; if (parts.length < MAX_PARTS()) { p.life = 0; p.ph = rand(0, 6.28); parts.push(p); } };
 const radial = (v1, v2) => { const a = rand(0, TAU), v = rand(v1, v2); return [Math.cos(a) * v, Math.sin(a) * v]; };
 
-/* The flower & love burst */
 function loveBurst(x, y, c, k = 1, opt = {}) {
   if (!cx) return;
   const m = (small() ? .7 : 1) * k * (reduce ? .4 : 1), sp = Math.sqrt(k);
@@ -832,7 +827,6 @@ function loveBurst(x, y, c, k = 1, opt = {}) {
 }
 const loveAt = (node, k = .6, opt) => { if (!node) return; const [x, y] = center(node); loveBurst(x, y, null, k, opt); };
 
-/* celebration: confetti + hearts + flowers from both corners */
 function party(k = 1) {
   if (cx) {
     const n = Math.round((reduce ? 30 : 110) * k * (small() ? .7 : 1));
@@ -846,7 +840,6 @@ function party(k = 1) {
   }
   chime();
 }
-/* gentle rain of hearts and petals from the top */
 function rain(k = 1) {
   if (!cx || reduce) return;
   const n = Math.round(40 * k * (small() ? .6 : 1));
@@ -863,7 +856,6 @@ function frame(t) {
   raf = requestAnimationFrame(frame);
   const dt = Math.min((t - last) / 1000 || 0, .05); last = t;
   cx.clearRect(0, 0, W, H);
-  // ambient drifting petals
   if (!reduce) { ambT += dt; const every = small() ? 2.6 : 1.6; if (ambT > every) { ambT = 0; const vy = rand(35, 60); addPart({ k: "petal", amb: 1, x: rand(0, W), y: -20, vx: rand(10, 35), vy, sway: 35, vr: rand(-2, 2), rot: 0, fl: 0, fs: rand(2, 4), s: rand(5, 8), col: pick(PETALS), max: (H + 40) / vy }); } }
   if (balloons.length < maxBalloons() && Math.random() < dt * 1.6) balloons.push(makeBalloon());
   for (const b of balloons) {
@@ -923,7 +915,6 @@ if (cx) {
   });
 }
 
-/* Popping balloons: flower & love burst, no counting */
 const NO_POP = "button,a,input,textarea,select,label,#scratch,#nav,.lightbox,.fab";
 document.addEventListener("pointerdown", e => {
   ac();
@@ -936,7 +927,6 @@ document.addEventListener("pointerdown", e => {
   }
 }, { passive: true });
 
-/* Trail of tiny hearts and sparkles */
 if (!reduce && cx) {
   let lastTrail = 0, flip = 0;
   document.addEventListener("pointermove", e => {
@@ -947,7 +937,6 @@ if (!reduce && cx) {
   }, { passive: true });
 }
 
-/* Button ripple */
 document.addEventListener("pointerdown", e => {
   const b = e.target.closest && e.target.closest(".btn"); if (!b || reduce) return;
   const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
@@ -956,7 +945,6 @@ document.addEventListener("pointerdown", e => {
   setTimeout(() => sp.remove(), 650);
 });
 
-/* 3D tilt + shine on cards (mouse only) */
 function tilt(node) {
   if (!node || !fine || reduce) return;
   node.classList.add("tilt");
@@ -968,7 +956,6 @@ function tilt(node) {
   node.addEventListener("pointerleave", () => { node.style.transform = ""; node.classList.remove("hov"); });
 }
 
-/* Reveal on scroll */
 const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
   let n = 0;
   entries.forEach(en => { if (!en.isIntersecting) return; const t = en.target; t.style.animationDelay = Math.min(n++, 8) * 85 + "ms"; t.classList.add("vis"); io.unobserve(t); });
@@ -1011,7 +998,11 @@ function playFor(id) {
 }
 
 const hooks = {}, seen = {};
-let current = null;
+let current = null, unlocked = false;
+function revealSite() {
+  const lock = $("lock"); if (lock) lock.remove();
+  $("nav").hidden = false; $("music").hidden = false;
+}
 function show(id) {
   if (!ids.includes(id)) return;
   current = id;
@@ -1030,7 +1021,6 @@ function show(id) {
   if (hooks[id]) safe("hook " + id, () => hooks[id](first));
 }
 
-/* Heart "iris" page transition */
 let moving = false;
 function go(id, x, y) {
   if (!ids.includes(id) || moving) return;
@@ -1066,14 +1056,10 @@ function norm(s) {
 }
 const PASSWORDS = [C.password].concat(C.alsoAccept || []).map(norm).filter(Boolean);
 if (!PASSWORDS.length) PASSWORDS.push("chhutki");
-let fails = 0, unlocked = false;
+let fails = 0;
 function enterSite() {
   try { go("home"); }
   catch (e) { const home = $("home"); if (home) home.classList.add("on"); revealSite(); }
-}
-function revealSite() {
-  const lock = $("lock"); if (lock) lock.remove();
-  $("nav").hidden = false; $("music").hidden = false;
 }
 function tryUnlock() {
   if (unlocked) return;
@@ -1109,8 +1095,6 @@ tilt($("lockCard"));
 arm($("lock"));
 
 /* ---------------- Page features ---------------- */
-
-/* Home */
 safe("home", () => {
   const h = $("hello"), txt = `Happy Birthday, ${C.name || ""}!`; let d = 0;
   h.setAttribute("aria-label", txt);
@@ -1121,17 +1105,15 @@ safe("home", () => {
   });
   const lead = $("homeLead"), msg = "Your own little pink world. Explore everything!";
   hooks.home = first => {
-    if (!first) { lead.textContent = msg; lead.classList.add("done"); return; }
-    if (reduce) { lead.textContent = msg; lead.classList.add("done"); return; }
+    if (!first || reduce) { lead.textContent = msg; lead.classList.add("done"); return; }
     let n = 0; lead.textContent = "";
     setTimeout(() => { const t = setInterval(() => { lead.textContent = msg.slice(0, ++n); if (n >= msg.length) { clearInterval(t); lead.classList.add("done"); } }, 40); }, 900);
   };
   $("release").onclick = () => { releaseWave(small() ? 8 : 14); toast("Burst them all! 🌸💖"); };
 });
 
-/* Wishes */
 safe("wishes", () => {
-  const WI = ["💫", "🌈", "🎀", "🌷", "🦋", "⭐"];
+  const WI = ["💫", "🌈", "🎀", "🌷", "✈️", "💑", "🦋", "⭐"];
   (C.wishes || []).forEach((w, i) => {
     const c = el("div", "card wish", null, $("wishList")); const ic = el("span", "ic", WI[i % WI.length], c); ic.style.setProperty("--fd", -i * .7 + "s"); el("p", "", w, c);
     tilt(c); c.addEventListener("click", () => loveAt(ic, .45));
@@ -1139,7 +1121,6 @@ safe("wishes", () => {
   stagger($("wishList"));
 });
 
-/* Photos + lightbox */
 const loaded = [];
 let lbCur = 0, lbTimer = null;
 function openLB(i) {
@@ -1185,13 +1166,11 @@ safe("photos", () => {
   });
 });
 
-/* Memories */
 safe("memories", () => {
   (C.memories || []).forEach(([t, d]) => { const m = el("div", "card mem", null, $("memList")); el("h3", "", t, m); el("p", "", d, m); tilt(m); });
   stagger($("memList"));
 });
 
-/* Reasons */
 safe("reasons", () => {
   (C.reasons || []).forEach((r, i) => {
     const b = el("button", "flip", null, $("reasonList")); b.type = "button"; b.setAttribute("aria-label", `Reason ${i + 1}, tap to reveal`);
@@ -1202,7 +1181,6 @@ safe("reasons", () => {
   stagger($("reasonList"));
 });
 
-/* Memory match */
 safe("match", () => {
   const EMO = ["🌸", "🎀", "🍰", "🧸", "🦋", "🍭"];
   let first = null, busy = false, pairs = 0, moves = 0;
@@ -1233,7 +1211,6 @@ safe("match", () => {
   build();
 });
 
-/* Catch the hearts */
 safe("catch", () => {
   let on = false;
   $("start").onclick = () => {
@@ -1262,7 +1239,6 @@ safe("catch", () => {
   };
 });
 
-/* Spin wheel */
 safe("wheel", () => {
   const prizes = C.wheel || [], disc = $("disc");
   const WC = ["#ff7eb3", "#a46bff", "#ff9a5c", "#ff5c93", "#c7a6ff", "#ffb84d", "#3cc9b5", "#ff9ac2"];
@@ -1308,7 +1284,6 @@ safe("wheel", () => {
   };
 });
 
-/* Quiz */
 safe("quiz", () => {
   const quiz = C.quiz || []; let qi = 0, qs = 0;
   tilt($("quizCard"));
@@ -1335,7 +1310,6 @@ safe("quiz", () => {
   ask();
 });
 
-/* Gifts */
 safe("gifts", () => {
   const GC = [["#ff7eb3", "#ff5c93", "#ffe08a"], ["#b993ff", "#9b6bff", "#ffd1e6"], ["#ffb18a", "#ff8f5c", "#ffffff"], ["#5fd6c2", "#3cc9b5", "#ff9ac2"]];
   (C.gifts || []).forEach((g, i) => {
@@ -1353,7 +1327,6 @@ safe("gifts", () => {
   stagger($("giftList"));
 });
 
-/* Scratch card */
 safe("scratch", () => {
   $("secret").textContent = C.secret || "";
   const sc = $("scratch"), sx = sc.getContext("2d", { willReadFrequently: true });
@@ -1388,7 +1361,6 @@ safe("scratch", () => {
   sc.addEventListener("pointerleave", () => { lastPt = null; });
 });
 
-/* Cake (tap or blow into the microphone) */
 safe("cake", () => {
   let lit = 0, stream = null;
   const candles = () => [...$("candles").children];
@@ -1437,7 +1409,6 @@ safe("cake", () => {
   build();
 });
 
-/* Letter */
 safe("letter", () => {
   let typing = null;
   $("env").onclick = () => {
@@ -1452,7 +1423,11 @@ safe("letter", () => {
       };
       $("skip").onclick = finish;
       if (reduce) return finish();
-      typing = setInterval(() => { body.textContent = chars.slice(0, ++n).join(""); if (n >= chars.length) finish(); }, 38);
+      typing = setInterval(() => {
+        n = Math.min(chars.length, n + 2); body.textContent = chars.slice(0, n).join("");
+        if (chars[n - 1] === "\n" && n % 3 === 0) { const r = body.getBoundingClientRect(); loveBurst(r.left + rand(20, r.width - 20), r.bottom - 10, null, .2, { bloom: false }); }
+        if (n >= chars.length) finish();
+      }, 34);
     }, reduce ? 0 : 1300);
   };
 });
@@ -1462,3 +1437,4 @@ musicUI();
 </script>
 </body>
 </html>
+
